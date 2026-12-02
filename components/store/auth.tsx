@@ -30,9 +30,14 @@ export function AuthShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function AuthPanel({ title, description, children }: { title: string; description?: ReactNode; children: ReactNode }) {
+export function AuthPanel({ title, description, imageURL, children }: { title: string; description?: ReactNode; imageURL?: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl bg-card p-6 shadow-[0_18px_40px_-28px_oklch(0.27_0.08_262/0.55)] ring-1 ring-border sm:p-8">
+      {imageURL && (
+        <div className="flex justify-center">
+          <img src={imageURL} alt={title} className="h-24 w-24 rounded-full object-cover ring-2 ring-border" />
+        </div>
+      )}
       <h1 className="font-heading text-2xl font-semibold tracking-tight">{title}</h1>
       {description && <div className="mt-1.5 text-sm text-muted-foreground">{description}</div>}
       <div className="mt-6">{children}</div>

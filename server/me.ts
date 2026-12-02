@@ -8,7 +8,7 @@ export const meRoutes = new Elysia().get("/me", async ({ request, status }) => {
 
   // TODO 2: ถ้า session ไม่มี (null) ให้ return status(401, { error: "ยังไม่ได้เข้าสู่ระบบ" })
 if(!session) return status(401, { error: "ยังไม่ได้เข้าสู่ระบบ" });
-  // TODO 3: ดึง id, name, email ออกจาก session.user แล้ว return เฉพาะสามค่านี้
-  const { id, name, email } = session.user;
-  return { id, name, email };
+  // TODO 3: ดึงข้อมูลผู้ใช้จาก session แล้วส่งเฉพาะข้อมูลที่หน้า account ใช้
+  const { id, name, email, image } = session.user;
+  return { id, name, email, image };
 });
